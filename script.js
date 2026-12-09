@@ -25,12 +25,18 @@ function save() {
   render();
 }
 
-document.getElementById("add").onclick = () => {
+function addTask() {
   const input = document.getElementById("task");
   if (!input.value.trim()) return;
   todos.push({ text: input.value, done: false });
   input.value = "";
   save();
-};
+}
+
+document.getElementById("add").onclick = addTask;
+
+document.getElementById("task").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") addTask();
+});
 
 render();
